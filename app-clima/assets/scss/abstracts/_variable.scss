@@ -11,7 +11,12 @@ $color-lluvia: #3498db;
 $color-nieve: #ecf0f1;
 
 // Colores de fondo (Gradients)
-$bg-main: linear-gradient(45deg, #d5efef 20%, #72fdedfe 50%, hsl(165, 75%, 84%) 100%);
+$bg-main: linear-gradient(
+    45deg,
+    #d5efef 20%,
+    #72fdedfe 50%,
+    hsl(165, 75%, 84%) 100%
+);
 $bg-card: linear-gradient(45deg, #bcf2f4 20%, #72e3d6fe 50%, #68f7d3 100%);
 $bg-btn: linear-gradient(45deg, #9cf9fc 20%, #37f8e2fe 50%, #68f7d3 100%);
 

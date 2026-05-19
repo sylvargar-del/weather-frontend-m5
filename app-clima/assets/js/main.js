@@ -18,7 +18,7 @@ const lugaresData = [
 
 class MeteoSourceClient {
     constructor() {
-        this.apiKey = "v0f62rg8jnxw3ma7g44gmv3wx2qxs34lk3r238nu "; 
+        this.apiKey = "v0f62rg8jnxw3ma7g44gmv3wx2qxs34lk3r238nu ";
         this.baseUrl = "https://www.meteosource.com/es/client#";
     }
 
@@ -41,7 +41,7 @@ class MeteoSourceClient {
 
     async fetchWeather(lugar) {
         const url = `${this.baseUrl}?lat=${lugar.lat}&lon=${lugar.lon}&sections=current,daily&timezone=America/Santiago&language=en&key=${this.apiKey}`;
-        
+
         try {
             const response = await fetch(url);
             if (!response.ok) throw new Error("Llave inválida o límite de consultas de API excedido.");
@@ -55,7 +55,7 @@ class MeteoSourceClient {
                 humedad: d.all_day.humidity || 60,
                 viento: Math.round((d.all_day.wind?.speed || 3) * 3.6),
                 presion: Math.round(data.current.pressure || 1013),
-                sensacion: Math.round(d.all_day.temperature_max - 1), 
+                sensacion: Math.round(d.all_day.temperature_max - 1),
                 uv: Math.round(d.all_day.uv_index || 0)
             }));
 
@@ -68,7 +68,7 @@ class MeteoSourceClient {
 
         } catch (error) {
             console.warn(`Modo Respaldo activado para ${lugar.nombre}: ${error.message}`);
-            
+
             const diasFalsos = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
             const esNorte = parseFloat(lugar.lat) > -26;
             const esSurExtremo = parseFloat(lugar.lat) < -45;
@@ -76,10 +76,10 @@ class MeteoSourceClient {
             const pronosticoRespaldo = diasFalsos.map((dia, index) => {
                 let max = 17 + (index % 3);
                 let min = 8 + (index % 2);
-                let uv = 4; 
+                let uv = 4;
 
-                if (esNorte) { max = 25 + (index % 2); min = 15; uv = 11; } 
-                if (esSurExtremo) { max = 4 + (index % 2); min = -3; uv = 0; } 
+                if (esNorte) { max = 25 + (index % 2); min = 15; uv = 11; }
+                if (esSurExtremo) { max = 4 + (index % 2); min = -3; uv = 0; }
 
                 return {
                     dia: dia,
@@ -140,10 +140,10 @@ class WeatherApp {
         try {
             const baseLugar = lugaresData.find(l => l.id === id);
             this.seleccionado = await this.apiClient.fetchWeather(baseLugar);
-            
+
             if (this.containerHome) this.containerHome.classList.add("d-none");
             if (this.containerDetalle) this.containerDetalle.classList.remove("d-none");
-            
+
             this.renderDetalle();
         } catch (error) {
             this.mostrarMensajeError("Ocurrió un error al cargar el pronóstico de la ciudad.");
@@ -154,7 +154,7 @@ class WeatherApp {
         let maxAbs = -Infinity;
         let minAbs = Infinity;
         let sumaMax = 0;
-        
+
         let diasSoleados = 0;
         let diasNublados = 0;
         let diasLluviosos = 0;
@@ -177,7 +177,7 @@ class WeatherApp {
     renderHome() {
         if (this.containerDetalle) this.containerDetalle.classList.add("d-none");
         if (this.containerHome) this.containerHome.classList.remove("d-none");
-        
+
         this.containerHome.innerHTML = '<div class="row g-4" id="cards-wrapper"></div>';
         const wrapper = document.getElementById("cards-wrapper");
 
@@ -217,7 +217,7 @@ class WeatherApp {
 
         let recomendacion = "";
         let colorAlerta = "alert-success";
-        
+
         let alertaCambioClimatico = "";
         const esAntartica = lugar.nombre.includes("Antártica");
 
@@ -251,7 +251,7 @@ class WeatherApp {
             if (p.estado === "Lluvioso") iconDia = "fa-cloud-showers-heavy";
             if (p.estado === "Nieve") iconDia = "fa-snowflake";
 
-            let colorUv = "text-success"; 
+            let colorUv = "text-success";
             if (p.uv >= 3 && p.uv <= 5) colorUv = "text-warning";
             if (p.uv >= 6 && p.uv <= 7) colorUv = "text-orange";
             if (p.uv >= 8) colorUv = "text-danger fw-bold";
