@@ -1,0 +1,23 @@
+@use '../abstracts/variable' as *;
+
+.detalle-card__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+}
+
+.card-body {
+        background: $bg-card;
+        color: $color-primary;
+        border: 1px solid $color-border;
+        border-radius: 20px;
+        box-shadow: $shadow-main;
+}
+
+#btn-volver {
+        background: $bg-btn;
+        color: $color-btn-text;
+        border: 2px solid #5749ef;
+        box-shadow: $shadow-btn;
+}

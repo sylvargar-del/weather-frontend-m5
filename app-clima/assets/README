@@ -1,0 +1,37 @@
+# App de Clima Inteligente - Chile Histórico y Actual
+
+### 🌥️ Descripción General
+Aplicación meteorológica interactiva que permite consultar las condiciones actuales y el pronóstico de 7 días para 15 localidades críticas de Chile (desde Iquique hasta la Península Antártica), combinando sugerencias de paseos con alertas de Radiación Solar UVB.
+
+### 🏗️ Estructura de Clases (POO)
+- **`MeteoSourceClient`**: Clase encargada de gestionar de forma asíncrona (`fetch`, `async/await`) las solicitudes HTTP a la API global de *MeteoSource*. Traduce las respuestas JSON y cuenta con un sistema de respaldo integrado ante fallas.
+- **`WeatherApp`**: Clase controladora principal que coordina el flujo. Ejecuta los métodos requeridos: `cargarLugares()` (Home), `cargarDetalleLugar()` (Detalle) y `calcularEstadisticas()` para procesar promedios, extremos y frecuencias de tipos de clima de la semana.
+
+### 🌐 API Utilizada
+- **API**: MeteoSource Point API
+- **Endpoint**: `https://www.meteosource.com/es/client#`
+
+### 📊 Reglas de Alertas y Estadísticas
+- Se calculan temperaturas extremas absolutas y promedio de máximas.
+- Cuenta la frecuencia de días (Soleado/Nublado/Lluvia).
+- Dispara alarmas contextuales si el Índice UV supera el nivel 8, si se promedian más de 25°C o si hay 3 o más días de lluvia en la semana.
+
+https://github.com/sylvargar-del/weather-frontend-m5
+
+Mi-proyecto/ 
+└── 📁 assets/ 
+         ├── 📁 css/ 
+         │    └── 📄 styles.css
+         ├── 📁 img/
+         └── 📁 scss/                
+                  ├── 📁 abstracts/ 
+                  │ 
+                  └── 📄 _variable.scss 
+                  ├── 📁 base/ 
+                  │       └── 📄 _base.scss 
+                  ├── 📁 components/ 
+                  │       ├── 📄 _cards.scss 
+                  │       └── 📄 _detalle.scss
+                  ├── 📁 layout/ 
+                  │       └── 📄 _layout.scss 
+                  └── 📄 main.scss 

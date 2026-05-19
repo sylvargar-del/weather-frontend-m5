@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Clima en las cuidades de CLile</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link rel="stylesheet" href="assets/css/styles.css" />
+        <link rel="stylesheet" href="assets/css/main.css">
+    </head>
+    <body class="d-flex flex-column min-vh-100 weather-app">
+        <header class="weather-app__header">
+            <nav class="navbar navbar-expand-lg sticky-top shadow">
+                <div class="container">
+                    <a class="navbar-brand fw-bold" href="#">
+                        <i
+                            class="fa-solid fa-cloud-sun-rain"
+                            style="color: rgb(241, 253, 11)"
+                        ></i>
+                        Clima en Chile
+                    </a>
+                    <button
+                        class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                    >
+                        <i
+                            class="fas fa-bars"
+                            style="color: rgb(241, 253, 11)"
+                        ></i>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <a
+                                    id="link-home"
+                                    class="nav-link active"
+                                    href="#"
+                                    >Inicio</a
+                                >
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Acerca de</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="py-4">
+            <!-- Vista Home -->
+            <section id="vista-home" class="container">
+                <h1 class="text-center mb-4 display-5 fw-bold text-primary">
+                    Clima Actual
+                </h1>
+                <p class="text-center mb-5 texto-instrucciones">
+                    Haz clic en una ciudad para ver el detalle y pronóstico
+                    semanal
+                </p>
+                <div id="ciudades-container" class="row g-4"></div>
+            </section>
+
+            <!-- Vista Detalle-->
+            <section id="vista-detalle" class="container d-none">
+                <button id="btn-volver" class="btn mb-4">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al inicio
+                </button>
+                <div
+                    id="detalle-container"
+                    class="row justify-content-center"
+                ></div>
+            </section>
+        </main>
+        <footer class="mt-auto py-4 text-center">
+            <div class="container">
+                <p class="mb-1">
+                    <i
+                        class="fa-solid fa-cloud-sun-rain"
+                        style="color: rgb(241, 253, 11)"
+                    ></i>
+                    Clima en Chile
+                </p>
+                <small
+                    >Desarrollado con HTML5 • Bootstrap • SASS 7-1 +
+                    BEM • POO Y ES6 • API </small
+                >
+                <p class="mt-2 mb-0">Proyecto 2026 - Sylvia Varela</p>
+            </div>
+        </footer>
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <script src="assets/js/main.js"></script>
+    </body>
+</html>

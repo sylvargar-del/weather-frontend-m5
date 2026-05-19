@@ -1,0 +1,10 @@
+@use '../abstracts/variable' as *;
+.navbar {
+    color: $color-navbar;
+    box-shadow: $shadow-nav;
+
+    &-brand {
+        color: $color-navbar;
+        font-weight: bold;
+    }
+}

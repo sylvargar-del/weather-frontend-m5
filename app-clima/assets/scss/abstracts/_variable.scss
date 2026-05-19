@@ -1,0 +1,37 @@
+$color-primario: #214ccf;
+$color-secundario: #08aaf5;
+$color-fondo: #9ecbff;
+$color-texto: #0f16ec;
+$color-blanco: #ffffff;
+$color-sombra: rgb(13, 24, 227);
+
+$color-soleado: #ffcc33;
+$color-nublado: #7f8c8d;
+$color-lluvia: #3498db;
+$color-nieve: #ecf0f1;
+
+// Colores de fondo (Gradients)
+$bg-main: linear-gradient(45deg, #d5efef 20%, #72fdedfe 50%, hsl(165, 75%, 84%) 100%);
+$bg-card: linear-gradient(45deg, #bcf2f4 20%, #72e3d6fe 50%, #68f7d3 100%);
+$bg-btn: linear-gradient(45deg, #9cf9fc 20%, #37f8e2fe 50%, #68f7d3 100%);
+
+// Colores de texto y bordes
+$color-primary: #2a4dfd;
+$color-navbar: #3a1cff;
+$color-border: #0c41e2;
+$color-btn-text: rgb(25, 35, 146);
+
+// Sombras
+$shadow-main: 0 10px 15px rgb(9, 21, 248);
+$shadow-nav: 0 5px 15px rgba(18, 18, 224, 0.97);
+$shadow-btn: 0 5px 8px rgba(18, 18, 224, 0.97);
+
+// MIXIN PARA TARJETAS
+@mixin card-base($bg: $bg-card) {
+    background: $bg;
+    border: 1px solid $color-border;
+    border-radius: 20px;
+    box-shadow: $shadow-main;
+    padding: 1.5rem;
+    color: $color-primary;
+}

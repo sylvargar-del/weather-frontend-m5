@@ -1,0 +1,12 @@
+// 1. Abstracts (Herramientas)
+@use "abstracts/variable";
+
+// 2. Base (Estilos globales)
+@use "base/base as *";
+
+// 3. Layout (Estructuras)
+@use "layout/layout as *";
+
+// 4. Components (Piezas reutilizables)
+@use "components/cards as *";
+@use "components/detalle as *";

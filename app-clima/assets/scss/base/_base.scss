@@ -1,0 +1,5 @@
+@use '../abstracts/variables' as *;
+body {
+    background: $bg-main;
+    color: $color-primary;
+}
